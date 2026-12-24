@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأمن السيبراني | كلية الهدى</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #07111f;
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 50px 15px;
+  background: linear-gradient(135deg,#061a30,#063b55);
+  border-bottom: 2px solid #00e5ff;
+}
+
+h1 {
+  color: #00e5ff;
+  font-size: 34px;
+}
+
+header p {
+  color: #c5dce8;
+  line-height: 1.8;
+}
+
+.container {
+  padding: 25px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.card {
+  background: #102337;
+  padding: 25px;
+  margin: 20px 0;
+  border: 1px solid #087b99;
+  border-radius: 15px;
+}
+
+h2 {
+  color: #00e5ff;
+}
+
+button {
+  background: #00cce5;
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:hover {
+  background: #ffffff;
+}
+
+input {
+  padding: 12px;
+  width: 90%;
+  max-width: 350px;
+  border-radius: 8px;
+  border: 1px solid #00cce5;
+  margin: 10px;
+}
+
+.result {
+  color: #00e5ff;
+  font-weight: bold;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 30px 15px;
+  background: #06101d;
+  border-top: 1px solid #087b99;
+  color: #a9c4d5;
+  line-height: 2;
+}
+
+.credit {
+  color: #00e5ff;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🛡️ CYBER SECURITY</h1>
+<h3>فريق الأمن السيبراني - كلية الهدى</h3>
+<p>اكتشف عالم الحماية الرقمية بطريقة تفاعلية</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🔐 اختبار قوة كلمة المرور</h2>
+<p>اكتب كلمة مرور تجريبية وشاهد مستوى قوتها</p>
+
+<input type="password" id="pass"
+placeholder="اكتب كلمة مرور تجريبية">
+
+<br>
+
+<button onclick="checkPass()">
+افحص كلمة المرور
+</button>
+
+<p class="result" id="passResult"></p>
+</div>
+
+<div class="card">
+<h2>🎣 اكتشف التصيد الإلكتروني</h2>
+<p>هل تستطيع التمييز بين الرسائل الآمنة والمشبوهة؟</p>
+
+<p>
+وصلتك رسالة تقول: ربحت جائزة!
+اضغط على رابط مجهول لتستلمها.
+</p>
+
+<button onclick="phishing(true)">
+رسالة مشبوهة
+</button>
+
+<button onclick="phishing(false)">
+رسالة آمنة
+</button>
+
+<p class="result" id="phishResult"></p>
+</div>
+
+<div class="card">
+<h2>🔒 تجربة التشفير</h2>
+<p>اكتب رسالة وشاهد كيف تتحول إلى نص مرمّز</p>
+
+<input id="message"
+placeholder="اكتب رسالتك هنا">
+
+<br>
+
+<button onclick="encrypt()">
+رمّز الرسالة
+</button>
+
+<p class="result" id="encrypted"></p>
+</div>
+
+<div class="card">
+<h2>🧠 اختبر معلوماتك</h2>
+<p>ما الهدف الأساسي من الأمن السيبراني؟</p>
+
+<button onclick="quiz(false)">
+زيادة سرعة الإنترنت
+</button>
+
+<button onclick="quiz(true)">
+حماية البيانات والأنظمة
+</button>
+
+<button onclick="quiz(false)">
+تصميم الألعاب
+</button>
+
+<p class="result" id="quizResult"></p>
+</div>
+
+</div>
+
+<footer>
+
+<p>Cyber Security Team | Al-Huda College</p>
+
+<p>معاً نحو عالم رقمي أكثر أماناً 🛡️</p>
+
+<hr>
+
+<p class="credit">
+إعداد وتصميم: المهندس عبدالله حسام صعب
+</p>
+
+</footer>
+
+<script>
+
+function checkPass() {
+  let p = document.getElementById("pass").value;
+  let score = 0;
+
+  if (p.length >= 8) score++;
+  if (/[A-Z]/.test(p)) score++;
+  if (/[a-z]/.test(p)) score++;
+  if (/[0-9]/.test(p)) score++;
+  if (/[^A-Za-z0-9]/.test(p)) score++;
+
+  let results = [
+    "ضعيفة جداً ❌",
+    "ضعيفة ⚠️",
+    "متوسطة 🟡",
+    "جيدة 🟢",
+    "قوية جداً 🛡️",
+    "قوية جداً 🛡️"
+  ];
+
+  document.getElementById("passResult").innerText =
+    p.length === 0
+    ? "اكتب كلمة مرور تجريبية أولاً"
+    : results[score];
+}
+
+function phishing(s) {
+  document.getElementById("phishResult").innerText =
+    s
+    ? "أحسنت! هذه رسالة تصيد مشبوهة. لا تضغط على الروابط المجهولة."
+    : "انتبه! الرسالة مشبوهة بسبب الجائزة والرابط المجهول.";
+}
+
+function encrypt() {
+  let m = document.getElementById("message").value;
+
+  document.getElementById("encrypted").innerText =
+    m
+    ? btoa(unescape(encodeURIComponent(m)))
+    : "اكتب رسالة أولاً";
+}
+
+function quiz(correct) {
+  document.getElementById("quizResult").innerText =
+    correct
+    ? "إجابة صحيحة! أحسنت 🎉"
+    : "إجابة غير صحيحة، حاول مرة ثانية!";
+}
+
+</script>
+
+</body>
+</html>
