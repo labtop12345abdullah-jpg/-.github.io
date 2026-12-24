@@ -1,0 +1,30 @@
+.college-banner {
+    width: 100%;
+    min-height: 350px;
+    margin: 35px auto;
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            rgba(3, 15, 30, 0.25),
+            rgba(3, 15, 30, 0.55)
+        ),
+        url("IMG_0688.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 2px solid #00e5ff;
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.3);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.college-banner h2 {
+    color: white;
+    font-size: 28px;
+    text-shadow: 0 3px 10px black;
+}
